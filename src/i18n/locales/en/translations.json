@@ -1,0 +1,63 @@
+{
+  "title": "Patient Tracking System",
+  "patientList": "PATIENT LİST",
+  "searchName": "Name",
+  "department": "Department",
+  "addPatient": "Add Patient",
+  "deletePatient": "Delete Patient",
+  "deletePatientMessage": "Are you sure you want to delete the patient named {{name}}?",
+  "yes": "Yes",
+  "no": "No",
+  "editPatient": "Edit Patient",
+  "note": "Note",
+  "save": "Save",
+  "cancel": "Cancel",
+  "noRows": "No rows",
+  "table": {
+    "id": "Id",
+    "fullName": "Patient Name",
+    "birthDate": "Birth Date",
+    "appointmentDate": "Appointment Date",
+    "department": "Department",
+    "status": "Status",
+    "priority": "Priority",
+    "bloodType": "Blood Type",
+    "diagnosis": "Diagnosis",
+    "tags": "Tags",
+    "actions": "Actions",
+    "isInsured": "Insured",
+    "isFollowUp": "Follow-up Patient",
+    "isVaccinated": "Vaccinated"
+  },
+  "departments": {
+    "all": "All",
+    "neurology": "Neurology",
+    "internalMedicine": "Internal Medicine",
+    "cardiology": "Cardiology",
+    "orthopedics": "Orthopedics",
+    "pediatrics": "Pediatrics"
+  },
+  "status": {
+    "waiting": "Waiting",
+    "examining": "Examining",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "priority": {
+    "all": "All",
+    "urgent": "Urgent",
+    "normal": "Normal"
+  },
+  "tags": {
+    "allergy": "Allergy",
+    "asthma": "Asthma",
+    "diabetes": "Diabetes",
+    "epilepsy": "Epilepsy",
+    "hypertension": "Hypertension",
+    "heart": "Heart",
+    "chronic": "Chronic",
+    "migraine": "Migraine",
+    "obesity": "Obesity",
+    "rheumatism": "Rheumatism"
+  }
+}

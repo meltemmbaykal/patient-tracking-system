@@ -1,0 +1,63 @@
+{
+  "title": "Hasta Takip Sistemi",
+  "patientList": "HASTA LİSTESİ",
+  "searchName": "İsim ",
+  "department": "Bölüm",
+  "addPatient": "Hasta Ekle",
+  "deletePatient": "Hasta Sil",
+  "deletePatientMessage": "{{name}} isimli hastayı silmek istediğinize emin misiniz?",
+  "yes": "Evet",
+  "no": "Hayır",
+  "editPatient": "Hasta Düzenle",
+  "note": "Not",
+  "save": "Kaydet",
+  "cancel": "İptal",
+  "noRows": "Kayıt bulunamadı",
+  "table": {
+    "id": "Id",
+    "fullName": "Hasta Adı",
+    "birthDate": "Doğum Tarihi",
+    "appointmentDate": "Randevu Tarihi",
+    "department": "Bölüm",
+    "status": "Durum",
+    "priority": "Öncelik",
+    "bloodType": "Kan Grubu",
+    "diagnosis": "Teşhis",
+    "tags": "Etiketler",
+    "actions": "İşlemler",
+    "isInsured": "Sigortalı",
+    "isFollowUp": "Takip Hastası",
+    "isVaccinated": "Aşı Durumu"
+  },
+  "departments": {
+    "all": "Hepsi",
+    "neurology": "Nöroloji",
+    "internalMedicine": "Dahiliye",
+    "cardiology": "Kardiyoloji",
+    "orthopedics": "Ortopedi",
+    "pediatrics": "Pediatri"
+  },
+  "status": {
+    "waiting": "Bekliyor",
+    "examining": "Muayenede",
+    "completed": "Tamamlandı",
+    "cancelled": "İptal"
+  },
+  "priority": {
+    "all": "Hepsi",
+    "urgent": "Acil",
+    "normal": "Normal"
+  },
+  "tags": {
+    "allergy": "Alerji",
+    "asthma": "Astım",
+    "diabetes": "Diyabet",
+    "epilepsy": "Epilepsi",
+    "hypertension": "Hipertansiyon",
+    "heart": "Kalp",
+    "chronic": "Kronik",
+    "migraine": "Migren",
+    "obesity": "Obezite",
+    "rheumatism": "Romatizma"
+  }
+}
