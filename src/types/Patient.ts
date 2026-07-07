@@ -1,3 +1,5 @@
+import { TFunction } from "i18next";
+
 export interface Patient {
   id: string;
   fullName: string;
@@ -28,3 +30,18 @@ export interface Patient {
 
   notes?: string | null;
 }
+
+export interface PatientToolbarProps {
+  searchName: string;
+  setSearchName: (value: string) => void;
+  department: string;
+  departments: string[];
+  onDepartmentChange: (value: string) => void;
+  t: TFunction;
+}
+
+export type SuccessSnackbarProps = {
+  open: boolean;
+  message: string;
+  onClose: () => void;
+};

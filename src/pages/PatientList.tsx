@@ -1,17 +1,4 @@
-import {
-  Box,
-  Typography,
-  CircularProgress,
-  TextField,
-  MenuItem,
-  Select,
-  InputLabel,
-  FormControl,
-  Button,
-  IconButton,
-  InputAdornment,
-} from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+import { Box, Typography, CircularProgress, Button } from "@mui/material";
 import PersonAdd from "@mui/icons-material/PersonAdd";
 import { useState } from "react";
 import PatientTable from "../components/PatientTable";
@@ -20,9 +7,10 @@ import { useTranslation } from "react-i18next";
 import EditPatient from "../components/EditPatient";
 import DeletePatient from "../components/DeletePatient";
 import AddPatient from "../components/AddPatient";
-import { getDepartmentLabel } from "../utils/departmentMap";
 import { usePatients } from "../hooks/usePatients";
 import { usePatientFilters } from "../hooks/usePatientFilters";
+import PatientToolbar from "../components/PatientToolbar";
+import SuccessSnackbar from "../components/SuccessSnackbar";
 const PatientList = () => {
   const { patients, loading, addPatient, updatePatient, deletePatient } =
     usePatients();
@@ -36,6 +24,13 @@ const PatientList = () => {
   const statuses = Array.from(new Set(patients.map((p) => p.status)));
   const priorities = Array.from(new Set(patients.map((p) => p.priority)));
   const { t } = useTranslation();
+  const [toastOpen, setToastOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
+
+  const showSuccessToast = (message: string) => {
+    setToastMessage(message);
+    setToastOpen(true);
+  };
 
   const {
     searchName,
@@ -51,6 +46,7 @@ const PatientList = () => {
   };
   const handleSave = (updatedPatient: Patient) => {
     updatePatient(updatedPatient);
+    showSuccessToast(t("toast.patientUpdated"));
     setEditOpen(false);
   };
 
@@ -62,12 +58,14 @@ const PatientList = () => {
     if (!selectedPatient) return;
 
     deletePatient(selectedPatient.id);
+    showSuccessToast(t("toast.patientDeleted"));
     setDeleteOpen(false);
     setSelectedPatient(null);
   };
 
   const handleAddPatient = (newPatient: Patient) => {
     addPatient(newPatient);
+    showSuccessToast(t("toast.patientAdded"));
     setAddOpen(false);
   };
   if (loading) {
@@ -89,7 +87,7 @@ const PatientList = () => {
       <Typography
         variant="h4"
         align="center"
-        sx={{ mb: 4, mt: 5, fontWeight: 700, color: "primary.main" }}
+        sx={{ mt: 5, fontWeight: 700, color: "primary.main" }}
       >
         {t("patientList")}
       </Typography>
@@ -99,85 +97,22 @@ const PatientList = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mx: "10px",
-          mb: 3,
-          mt: 6,
           gap: 2,
-          flexWrap: "wrap",
+          mx: 2,
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
-          <TextField
-            label={t("searchName")}
-            value={searchName}
-            onChange={(e) => setSearchName(e.target.value)}
-            sx={{
-              width: 220,
-              "& .MuiOutlinedInput-root": {
-                borderRadius: 2,
-                backgroundColor: "#fff",
-              },
-            }}
-            slotProps={{
-              input: {
-                endAdornment: searchName && (
-                  <InputAdornment position="end">
-                    <IconButton size="small" onClick={() => setSearchName("")}>
-                      <CloseIcon fontSize="small" />
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              },
-            }}
-          />
-          <FormControl
-            sx={{
-              width: 200,
-              "& .MuiOutlinedInput-root": {
-                borderRadius: 2,
-                backgroundColor: "#fff",
-              },
-            }}
-          >
-            <InputLabel sx={{ backgroundColor: "#fff", px: 0.5, zIndex: 1 }}>
-              {t("department")}
-            </InputLabel>
-            <Select
-              value={filters.department}
-              onChange={(e) => handleFilterChange("department", e.target.value)}
-            >
-              <MenuItem value="">{t("departments.all")}</MenuItem>
-              {departments.map((department) => (
-                <MenuItem key={department} value={department}>
-                  {getDepartmentLabel(department, t)}
-                </MenuItem>
-              ))}
-            </Select>
-            {filters.department && (
-              <IconButton
-                size="small"
-                onClick={() => handleFilterChange("department", "")}
-                sx={{
-                  position: "absolute",
-                  right: 32,
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  zIndex: 2,
-                }}
-              >
-                <CloseIcon fontSize="small" />
-              </IconButton>
-            )}
-          </FormControl>
-        </Box>
+        <PatientToolbar
+          searchName={searchName}
+          setSearchName={setSearchName}
+          department={filters.department}
+          departments={departments}
+          onDepartmentChange={(value) =>
+            handleFilterChange("department", value)
+          }
+          t={t}
+        />
         <Button
+          size="small"
           variant="contained"
           startIcon={<PersonAdd />}
           onClick={() => setAddOpen(true)}
@@ -219,6 +154,11 @@ const PatientList = () => {
         patient={selectedPatient}
         onClose={() => setDeleteOpen(false)}
         onConfirm={confirmDelete}
+      />
+      <SuccessSnackbar
+        open={toastOpen}
+        message={toastMessage}
+        onClose={() => setToastOpen(false)}
       />
     </>
   );

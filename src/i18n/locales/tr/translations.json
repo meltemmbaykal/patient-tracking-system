@@ -59,5 +59,20 @@
     "migraine": "Migren",
     "obesity": "Obezite",
     "rheumatism": "Romatizma"
+  },
+  "validation": {
+    "required": "Girilmesi zorunlu alandır, boş bırakmayınız.",
+    "invalidBirthDate": "Geçerli bir tarih giriniz.",
+    "futureBirthDate": "Doğum tarihi bugünden ileri bir tarih olamaz.",
+    "invalidAppointmentDate": "Randevu tarihi bugünün tarihinden öncesine seçilemez."
+  },
+  "toast": {
+    "patientAdded": "Kullanıcı başarıyla eklendi.",
+    "patientDeleted": "Kullanıcı başarıyla silindi.",
+    "patientUpdated": "Kullanıcı başarıyla düzenlendi."
+  },
+  "confirm": {
+    "title": "Onay",
+    "cancelOperation": "İşlemi iptal etmek istediğinize emin misiniz?"
   }
 }

@@ -59,5 +59,20 @@
     "migraine": "Migraine",
     "obesity": "Obesity",
     "rheumatism": "Rheumatism"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "invalidBirthDate": "Please enter a valid date.",
+    "futureBirthDate": "Birth date cannot be in the future.",
+    "invalidAppointmentDate": "Appointment date cannot be earlier than today."
+  },
+  "toast": {
+    "patientAdded": "User has been added successfully.",
+    "patientDeleted": "User has been deleted successfully.",
+    "patientUpdated": "User has been updated successfully."
+  },
+  "confirm": {
+    "title": "Confirmation",
+    "cancelOperation": "Are you sure you want to cancel this operation?"
   }
 }

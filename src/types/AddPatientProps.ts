@@ -30,3 +30,14 @@ export const createEmptyPatient = (): Patient => ({
   note_tr: "",
   note_en: "",
 });
+
+export type ConfirmDialogProps = {
+  open: boolean;
+  title: string;
+  message: string;
+  confirmText: string;
+  cancelText: string;
+  confirmColor?: "primary" | "error" | "warning" | "success";
+  onConfirm: () => void;
+  onCancel: () => void;
+};
